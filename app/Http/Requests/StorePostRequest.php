@@ -22,7 +22,8 @@ class StorePostRequest extends FormRequest
     {
         return [
             'title' => ['required', 'string', 'max:255'],
-            'body' => ['required', 'string']
+            'body' => ['required', 'string'],
+            'published' => ['boolean']
         ];
     }
 }

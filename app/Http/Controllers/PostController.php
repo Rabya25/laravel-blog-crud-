@@ -10,9 +10,16 @@ use App\Models\Post;
 
 class PostController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $posts = Post::latest()->get();
+        $query = Post::latest();
+        if ($request->has('published')) {
+            $query->published();
+        }
+
+
+        $posts = $query->paginate(3)->withQueryString();
+
         return view('posts.index', compact('posts'));
     }
 

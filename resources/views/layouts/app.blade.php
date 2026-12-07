@@ -14,5 +14,6 @@
 </body>
 <footer>
     &copy; {{ date('Y')}} My Blog
+    {{ $posts->links() }}
 </footer>
 </html>

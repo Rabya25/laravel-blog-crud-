@@ -32,6 +32,7 @@
     
     @empty
     <p>No Posts yet.</p>
+     {{ $posts->links() }}
     
     @endforelse
     

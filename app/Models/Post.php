@@ -4,6 +4,8 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Post extends Model
 {   
@@ -11,5 +13,12 @@ class Post extends Model
     protected $fillable = ['title', 'body', 'published'];
     public function scopePublished($query){
       return $query->where('published', true);       
+    }
+    public function user(): BelongsTo{
+      return $this->belongsTo(User::class);
+    }
+
+    public function categories(): BelongsToMany{
+      return $this->belongsToMany(Category::class);
     }
 }

@@ -1,30 +1,52 @@
-@extends('layouts.app')
-@section('title', 'New Post')
-@section('content')
-  <h1>New Post</h1>
-  <form method="POST" action="{{ route('posts.store') }}">
-    @csrf
-    <div>
-      <label for="title">Title</label>
-      <input id="title" name="title" type="text" value="{{ old('title') }}">
-      @error('title')
-        <span style="color:red">{{ $message }}</span>
-      @enderror
+<x-app-layout>
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl text-gray-800 dark:text-gray-200 leading-tight">
+            New Post
+        </h2>
+    </x-slot>
+
+    <div class="py-12">
+        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+            <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg">
+                <div class="p-6 text-gray-900 dark:text-gray-100">
+
+                    <form method="POST" action="{{ route('posts.store') }}">
+                        @csrf
+
+                        <div class="mb-4">
+                            <label for="title" class="block font-medium">Title</label>
+                            <input id="title" name="title" type="text" value="{{ old('title') }}"
+                                   class="w-full border-gray-300 rounded shadow-sm">
+                            @error('title')
+                                <span class="text-red-600 text-sm">{{ $message }}</span>
+                            @enderror
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="body" class="block font-medium">Body</label>
+                            <textarea id="body" name="body" rows="6"
+                                      class="w-full border-gray-300 rounded shadow-sm">{{ old('body') }}</textarea>
+                            @error('body')
+                                <span class="text-red-600 text-sm">{{ $message }}</span>
+                            @enderror
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="inline-flex items-center">
+                                <input type="checkbox" name="published" value="1"
+                                       @checked(old('published'))>
+                                <span class="ml-2">Published</span>
+                            </label>
+                        </div>
+
+                        <div class="flex gap-4">
+                            <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded">Save</button>
+                            <a href="{{ route('posts.index') }}" class="text-gray-600 py-2">Cancel</a>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+        </div>
     </div>
-    <div>
-      <label for="body">Body</label>
-      <textarea name="body" id="body" rows="6"> {{ old('body') }} </textarea>
-      @error('body')
-        <span style="color:red">{{ $message }}</span>
-      @enderror
-    </div>
-    <div>
-      <label>
-        <input type="checkbox" name="published" value="1" @checked(old('published', $post->published ?? false))>
-        Published
-      </label>
-    </div>
-    <button type="submit">Save</button>
-    <a href="{{ route('posts.index') }}">Cancel</a>
-  </form>
-@endsection
+</x-app-layout>

@@ -1,21 +1,47 @@
-@extends('layouts.app')
-@section('title', $post->title)
-@section('content')
-  <h1>{{ $post->title }}</h1>
-  <small>{{ $post->created_at->diffForHumans() }}</small>
-  <p>{{ $post->body }}</p>
-  <p><em>{{ $post->published ? 'Published' : 'Draft' }}</em></p>
-  <p><em>By {{ $post->user?->name ?? 'Unknown' }}</em></p>
+<x-app-layout>
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl text-gray-800 dark:text-gray-200 leading-tight">
+            {{ $post->title }}
+        </h2>
+    </x-slot>
 
-  <p>
-    Categories:
-    @forelse($post->categories as $cat)
-      <span>{{ $cat->name }}</span>
-    @empty
-      <span>None</span>
-    @endforelse
-  </p>
+    <div class="py-12">
+        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+            <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg">
+                <div class="p-6 text-gray-900 dark:text-gray-100">
 
-  <a href="{{ route('posts.edit', $post) }}">Edit</a>
-  <a href="{{ route('posts.index') }}">Back to posts</a>
-@endsection
+                    <p class="text-sm text-gray-500 mb-4">
+                        {{ $post->created_at->diffForHumans() }}
+                        @if($post->user)
+                            · By {{ $post->user->name }}
+                        @endif
+                        · <em>{{ $post->published ? 'Published' : 'Draft' }}</em>
+                    </p>
+
+                    <div class="prose max-w-none mb-6">
+                        {!! nl2br(e($post->body)) !!}
+                    </div>
+
+                    <p class="mb-4">
+                        <strong>Categories:</strong>
+                        @forelse($post->categories as $cat)
+                            <span class="inline-block bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded mr-1">{{ $cat->name }}</span>
+                        @empty
+                            <span class="text-gray-500">None</span>
+                        @endforelse
+                    </p>
+
+                    <p class="mt-6">
+                        @auth
+                            @if($post->user_id === auth()->id())
+                                <a href="{{ route('posts.edit', $post) }}" class="text-blue-600">Edit</a> |
+                            @endif
+                        @endauth
+                        <a href="{{ route('posts.index') }}" class="text-blue-600">Back to posts</a>
+                    </p>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</x-app-layout>

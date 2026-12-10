@@ -10,6 +10,11 @@
             <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="p-6 text-gray-900 dark:text-gray-100">
 
+                    @if($post->image_path)
+                        <img src="{{ asset('storage/' . $post->img_path) }}" alt="{{ $post->title }}"
+                             class="w-full max-w-lg rounded mb-4">
+                    @endif
+
                     <p class="text-sm text-gray-500 mb-4">
                         {{ $post->created_at->diffForHumans() }}
                         @if($post->user)

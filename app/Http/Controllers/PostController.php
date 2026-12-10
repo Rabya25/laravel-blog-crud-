@@ -34,6 +34,10 @@ class PostController extends Controller
         $validated = $request->validated();
         $validated['user_id'] = auth()->id();
 
+        if($request->hasFile('image')){
+            $validated['img_path'] = $request->file('image')->store('posts', 'public');
+        }
+
         Post::create($validated);
 
         return redirect()->route('posts.index')
@@ -62,7 +66,16 @@ class PostController extends Controller
         if ($post->user_id !== auth()->id()) {
             abort(403, 'You cannot modify this post.');
         }
-        $post->update($request->validated());
+       $data = $request->validated();
+
+        if($request->hasFile('image')){
+               if($post->img_path){
+                \Storage::disk('public')->delete($post->img_path);
+               }
+             $data['img_path'] = $request->file('image')->store('posts', 'public');
+        }
+
+        $post->update($data);
         return redirect()->route('posts.index')
             ->with('success', 'Post updated.');
     }
@@ -72,6 +85,9 @@ class PostController extends Controller
         $post = Post::findOrFail($id);
         if ($post->user_id !== auth()->id()) {
             abort(403, 'You cannot modify this post.');
+        }
+        if($post->img_path){
+            \Storage::disk('public')->delete($post->img_path);
         }
         $post->delete();
 

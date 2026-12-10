@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 class Post extends Model
 {   
     use SoftDeletes;
-    protected $fillable = ['title', 'body', 'published', 'user_id'];
+    protected $fillable = ['title', 'body', 'published', 'user_id', 'img_path'];
     public function scopePublished($query){
       return $query->where('published', true);       
     }

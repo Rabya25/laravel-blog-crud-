@@ -10,7 +10,7 @@
             <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="p-6 text-gray-900 dark:text-gray-100">
 
-                    <form method="POST" action="{{ route('posts.update', $post) }}">
+                    <form method="POST" action="{{ route('posts.update', $post) }}" enctype="multipart/form-data">
                         @csrf
                         @method('PUT')
 
@@ -40,6 +40,15 @@
                                 <span class="ml-2">Published</span>
                             </label>
                         </div>
+
+                              <div class="mb-4">
+                                 <label for="image" class="block font-medium">Image (optional)</label>
+                                 <input id="image" name="image" type="file" accept="image/*"
+                                   class="w-full border-gray-300 rounded shadow-sm">
+                               @error('image')
+                               <span class="text-red-600 text-sm">{{ $message }}</span>
+                                 @enderror
+                            </div>
 
                         <div class="flex gap-4">
                             <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded">Update</button>

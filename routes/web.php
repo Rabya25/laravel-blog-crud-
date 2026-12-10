@@ -22,5 +22,6 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
 
 Route::view('/dashboard', 'dashboard')->middleware('auth')->name('dashboard');
 
+Route::middleware('admin')->get('/admin/ping', fn() => 'Welcome, admin.');
 
 require __DIR__.'/auth.php';

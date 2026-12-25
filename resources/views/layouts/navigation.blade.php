@@ -18,7 +18,7 @@
             </div>
 
             <!-- Right side -->
-            <div class="hidden sm:flex sm:items-center sm:ms-6">
+            <div class="sm:flex sm:items-center sm:ms-6" style="margin-top: 20px;">
                 @auth
                     <!-- Settings Dropdown -->
                     <x-dropdown align="right" width="48">
